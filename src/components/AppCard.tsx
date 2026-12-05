@@ -49,7 +49,6 @@ export const AppIconGraphic: React.FC<{
 
 export const AppCard: React.FC<AppCardProps> = ({
   app,
-  index,
   variant = 'standard',
   darkSurface = false,
 }) => {
@@ -58,12 +57,8 @@ export const AppCard: React.FC<AppCardProps> = ({
 
   return (
     <motion.article
-      layout
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.08, 0.3) }}
       whileHover={{ y: -4 }}
+      transition={{ duration: 0.2 }}
       className={`group relative overflow-hidden flex flex-col justify-between rounded-2xl border transition-shadow duration-300 ${
         darkSurface
           ? 'border-white/15 bg-charcoal text-white hover:border-rvsgold/60 hover:shadow-xl'

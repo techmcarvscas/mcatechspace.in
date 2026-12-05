@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Layers, Search, Smartphone } from 'lucide-react';
 import { AppEntry } from '../types';
 import { AppIconGraphic } from '../components/AppCard';
@@ -51,10 +51,10 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header + Search */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0.9, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.45 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-5 mb-6 border-b border-rvsslate/15"
         >
           <div>
@@ -161,7 +161,6 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
         ) : (
           /* Alternating Editorial Horizontal Showcase Rows */
           <div className="space-y-6">
-            <AnimatePresence mode="popLayout">
               {filteredApps.map((app, index) => {
                 const isReversed = index % 2 === 1;
                 const hasValidUrl = isValidHttpUrl(app.playStoreUrl);
@@ -169,11 +168,11 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
                 return (
                   <motion.article
                     key={app.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    viewport={{ once: true, amount: 0.05 }}
-                    transition={{ duration: 0.22, ease: 'easeOut' }}
+                    initial={{ opacity: 0.92, y: 20, scale: 0.99 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.08 }}
+                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -4 }}
                     className="group rounded-2xl border border-rvsslate/15 bg-white shadow-sm hover:shadow-xl hover:border-rvsmaroon/45 transition-all duration-300 overflow-hidden"
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
@@ -313,7 +312,6 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
                   </motion.article>
                 );
               })}
-            </AnimatePresence>
           </div>
         )}
       </div>

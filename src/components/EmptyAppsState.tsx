@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Layers, Smartphone } from 'lucide-react';
 
 const UPCOMING_TRACKS = [
@@ -11,13 +10,7 @@ const UPCOMING_TRACKS = [
 
 export const EmptyAppsState: React.FC = () => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.35 }}
-      className="rounded-lg border border-rvsslate/15 bg-white shadow-sm overflow-hidden"
-    >
+    <div className="rounded-lg border border-rvsslate/15 bg-white shadow-sm overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-rvsslate/15">
         {/* Left Launch Notice */}
         <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between space-y-6">
@@ -68,6 +61,6 @@ export const EmptyAppsState: React.FC = () => {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };

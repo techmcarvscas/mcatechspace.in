@@ -37,10 +37,10 @@ export const VisionMissionSection: React.FC<VisionMissionSectionProps> = ({ conf
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full space-y-6">
         {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0.9, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.45 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b border-rvsslate/15"
         >
           <div>
@@ -61,10 +61,11 @@ export const VisionMissionSection: React.FC<VisionMissionSectionProps> = ({ conf
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           {/* Vision Card */}
           <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
+            initial={{ opacity: 0.92, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -4 }}
             className="lg:col-span-5 rounded-2xl bg-rvsslate text-white p-6 shadow-xl border border-rvsslate flex flex-col justify-between gap-4"
           >
             <div className="space-y-3.5">
@@ -98,10 +99,11 @@ export const VisionMissionSection: React.FC<VisionMissionSectionProps> = ({ conf
 
           {/* Mission Card */}
           <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
+            initial={{ opacity: 0.92, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.42, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -4 }}
             className="lg:col-span-7 rounded-2xl bg-rvscream-soft text-rvsslate p-6 shadow-sm border border-rvsslate/15 flex flex-col justify-between gap-4"
           >
             <div className="space-y-3.5">

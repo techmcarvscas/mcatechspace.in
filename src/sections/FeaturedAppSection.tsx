@@ -32,10 +32,10 @@ export const FeaturedAppSection: React.FC<FeaturedAppSectionProps> = ({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0.9, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.4 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-rvsslate/15"
         >
           <div>
@@ -68,13 +68,14 @@ export const FeaturedAppSection: React.FC<FeaturedAppSectionProps> = ({
           )}
         </motion.div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activeApp.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
+            initial={{ opacity: 0.92, y: 16, scale: 0.99 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            exit={{ opacity: 0.9, y: -8 }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="rounded-2xl border border-rvsslate/15 bg-rvsslate text-white shadow-xl overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -125,10 +126,11 @@ export const FeaturedAppSection: React.FC<FeaturedAppSectionProps> = ({
                       {activeApp.features.slice(0, 4).map((feat, i) => (
                         <motion.div
                           key={feat}
-                          initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.3, delay: i * 0.08 }}
+                          initial={{ opacity: 0.9, y: 8 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.1 }}
+                          transition={{ duration: 0.3, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                          whileHover={{ y: -2 }}
                           className="flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs sm:text-sm text-white"
                         >
                           <CheckCircle2 className="w-4 h-4 text-rvsgold shrink-0" />
@@ -175,15 +177,11 @@ export const FeaturedAppSection: React.FC<FeaturedAppSectionProps> = ({
                 {activeApp.screenshots && activeApp.screenshots.length > 0 ? (
                   <div className="flex items-center gap-4 overflow-x-auto pb-2 max-w-full">
                     {activeApp.screenshots.slice(0, 2).map((shot, idx) => (
-                      <motion.img
+                      <img
                         key={`${shot}-${idx}`}
                         src={shot}
                         alt={`${activeApp.name} preview ${idx + 1}`}
                         loading="lazy"
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.45, delay: idx * 0.12 }}
                         className="h-64 sm:h-72 w-auto rounded-xl border border-white/20 bg-rvsslate-dark object-cover shrink-0 shadow-2xl"
                       />
                     ))}

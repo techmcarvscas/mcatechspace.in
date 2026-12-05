@@ -65,10 +65,10 @@ export const AboutDepartmentSection: React.FC<AboutDepartmentSectionProps> = ({ 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full space-y-6">
         {/* Consistent Editorial Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0.9, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.45 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-4 border-b border-rvsslate/15"
         >
           <div>
@@ -89,10 +89,11 @@ export const AboutDepartmentSection: React.FC<AboutDepartmentSectionProps> = ({ 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
           {/* Left Specialization Highlight Card */}
           <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
+            initial={{ opacity: 0.92, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -3 }}
             className="lg:col-span-5 rounded-2xl bg-rvsslate text-white p-6 sm:p-7 shadow-xl border border-rvsslate flex flex-col justify-between gap-5"
           >
             <div className="space-y-4">
@@ -145,10 +146,11 @@ export const AboutDepartmentSection: React.FC<AboutDepartmentSectionProps> = ({ 
               return (
                 <motion.article
                   key={pillar.step}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0.92, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.38, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -4 }}
                   className="rounded-2xl border border-rvsslate/15 bg-white p-5 sm:p-6 shadow-sm hover:border-rvsmaroon/50 hover:shadow-md transition-all flex flex-col justify-between gap-3.5"
                 >
                   <div className="flex items-center justify-between">

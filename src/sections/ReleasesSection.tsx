@@ -20,10 +20,10 @@ export const ReleasesSection: React.FC<ReleasesSectionProps> = ({ releases }) =>
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0.9, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.4 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           className="pb-5 mb-6 border-b border-rvsslate/15"
         >
           <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-rvsmaroon">
@@ -39,10 +39,10 @@ export const ReleasesSection: React.FC<ReleasesSectionProps> = ({ releases }) =>
           {releases.map((rel, idx) => (
             <motion.article
               key={rel.id}
-              initial={{ opacity: 0, x: -16 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: idx * 0.06 }}
+              initial={{ opacity: 0.92, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="group relative p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-rvscream-soft transition-colors"
             >
               <span

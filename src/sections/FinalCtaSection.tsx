@@ -34,10 +34,10 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ config }) => {
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0.92, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.45 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col lg:flex-row lg:items-center justify-between gap-8"
         >
           <div className="max-w-2xl space-y-3">
