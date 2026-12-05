@@ -9,13 +9,28 @@ import { LegalDocType } from './LegalModal';
 interface FooterProps {
   config: SiteConfig;
   hasReleases: boolean;
+  isSubRoute?: boolean;
+  onNavigateSection?: (hash: string) => void;
   onOpenLegal: (doc: Exclude<LegalDocType, null>) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ config, hasReleases, onOpenLegal }) => {
+export const Footer: React.FC<FooterProps> = ({
+  config,
+  hasReleases,
+  isSubRoute = false,
+  onNavigateSection,
+  onOpenLegal,
+}) => {
   const validSocialLinks = (config.footer.socialLinks ?? []).filter(
     (s) => s.label?.trim() && isValidHttpUrl(s.url)
   );
+
+  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+    if (isSubRoute && onNavigateSection) {
+      e.preventDefault();
+      onNavigateSection(hash);
+    }
+  };
 
   return (
     <footer className="bg-rvsslate text-white py-14 border-t border-white/10">
@@ -40,33 +55,48 @@ export const Footer: React.FC<FooterProps> = ({ config, hasReleases, onOpenLegal
             </h3>
             <ul className="space-y-2.5 text-sm text-zinc-300">
               <li>
-                <a href="#home" className="hover:text-rvsgold transition-colors">
+                <a
+                  href={isSubRoute ? '/#home' : '#home'}
+                  onClick={(e) => handleNav(e, '#home')}
+                  className="hover:text-rvsgold transition-colors"
+                >
                   Home
                 </a>
               </li>
               <li>
-                <a href="#department" className="hover:text-rvsgold transition-colors">
+                <a
+                  href={isSubRoute ? '/#department' : '#department'}
+                  onClick={(e) => handleNav(e, '#department')}
+                  className="hover:text-rvsgold transition-colors"
+                >
                   About Department
                 </a>
               </li>
               <li>
-                <a href="#vision-mission" className="hover:text-rvsgold transition-colors">
+                <a
+                  href={isSubRoute ? '/#vision-mission' : '#vision-mission'}
+                  onClick={(e) => handleNav(e, '#vision-mission')}
+                  className="hover:text-rvsgold transition-colors"
+                >
                   Vision &amp; Mission
                 </a>
               </li>
               <li>
-                <a href="#apps" className="hover:text-rvsgold transition-colors">
+                <a
+                  href={isSubRoute ? '/#apps' : '#apps'}
+                  onClick={(e) => handleNav(e, '#apps')}
+                  className="hover:text-rvsgold transition-colors"
+                >
                   Applications
-                </a>
-              </li>
-              <li>
-                <a href="#lab" className="hover:text-rvsgold transition-colors">
-                  About the Lab
                 </a>
               </li>
               {hasReleases && (
                 <li>
-                  <a href="#releases" className="hover:text-rvsgold transition-colors">
+                  <a
+                    href={isSubRoute ? '/#releases' : '#releases'}
+                    onClick={(e) => handleNav(e, '#releases')}
+                    className="hover:text-rvsgold transition-colors"
+                  >
                     Releases
                   </a>
                 </li>

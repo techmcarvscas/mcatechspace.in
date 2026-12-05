@@ -7,9 +7,16 @@ import { SiteConfig } from '../types';
 interface NavbarProps {
   config: SiteConfig;
   hasReleases: boolean;
+  isSubRoute?: boolean;
+  onNavigateSection?: (hash: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ config, hasReleases }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  config,
+  hasReleases,
+  isSubRoute = false,
+  onNavigateSection,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -42,23 +49,30 @@ export const Navbar: React.FC<NavbarProps> = ({ config, hasReleases }) => {
     { label: 'About Dept', href: '#department' },
     { label: 'Vision & Mission', href: '#vision-mission' },
     { label: 'Applications', href: '#apps' },
-    { label: 'Our Lab', href: '#lab' },
     ...(hasReleases ? [{ label: 'Releases', href: '#releases' }] : []),
   ];
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMobileOpen(false);
+    if (isSubRoute && onNavigateSection) {
+      e.preventDefault();
+      onNavigateSection(href);
+    }
+  };
 
   return (
     <header className="fixed top-0 inset-x-0 z-40">
       {/* Official RVS Crimson Maroon Header Matching rvscas.ac.in */}
       <div
-        className={`border-b border-rvsgold/40 transition-all duration-300 ${
-          scrolled
+        className={`border-b border-rvsgold/40 transition-all duration-300 ${scrolled
             ? 'bg-rvsmaroon/95 backdrop-blur-md py-2 shadow-lg'
             : 'bg-rvsmaroon py-2.5 shadow-md'
-        }`}
+          }`}
       >
         <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <a
-            href="#home"
+            href={isSubRoute ? '/#home' : '#home'}
+            onClick={(e) => handleLinkClick(e, '#home')}
             className="shrink-0 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsgold"
             aria-label={`${config.institutionName} - ${headerDepartmentLabel} Home`}
           >
@@ -78,7 +92,8 @@ export const Navbar: React.FC<NavbarProps> = ({ config, hasReleases }) => {
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={isSubRoute ? `/${item.href}` : item.href}
+                onClick={(e) => handleLinkClick(e, item.href)}
                 className="inline-flex items-center text-[13px] xl:text-sm font-semibold tracking-wide text-white/95 hover:text-rvsgold transition-colors relative group py-1.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsgold rounded"
               >
                 {item.label}
@@ -89,7 +104,8 @@ export const Navbar: React.FC<NavbarProps> = ({ config, hasReleases }) => {
 
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="#apps"
+              href={isSubRoute ? '/#apps' : '#apps'}
+              onClick={(e) => handleLinkClick(e, '#apps')}
               className="hidden sm:inline-flex items-center gap-2 rounded-md bg-rvsgold px-3.5 xl:px-4 py-2 xl:py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-rvsslate hover:bg-rvsgold-dim transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span>Explore Apps</span>
@@ -125,8 +141,8 @@ export const Navbar: React.FC<NavbarProps> = ({ config, hasReleases }) => {
               {navItems.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  href={isSubRoute ? `/${item.href}` : item.href}
+                  onClick={(e) => handleLinkClick(e, item.href)}
                   className="px-4 py-3.5 text-sm font-semibold text-white hover:bg-rvsmaroon-dark hover:text-rvsgold transition-colors"
                 >
                   {item.label}
@@ -134,8 +150,8 @@ export const Navbar: React.FC<NavbarProps> = ({ config, hasReleases }) => {
               ))}
             </nav>
             <a
-              href="#apps"
-              onClick={() => setMobileOpen(false)}
+              href={isSubRoute ? '/#apps' : '#apps'}
+              onClick={(e) => handleLinkClick(e, '#apps')}
               className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-rvsgold px-4 py-3 text-xs font-bold uppercase tracking-[0.08em] text-rvsslate"
             >
               <span>Explore Apps</span>

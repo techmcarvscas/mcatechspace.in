@@ -5,16 +5,19 @@ import { AppEntry } from '../types';
 import { AppIconGraphic } from '../components/AppCard';
 import { EmptyAppsState } from '../components/EmptyAppsState';
 import { GooglePlayBadge } from '../components/GooglePlayBadge';
+import { getAppPath } from '../utils/appRoutes';
 import { isValidHttpUrl } from '../utils/validation';
 
 interface AppDirectorySectionProps {
   publishedApps: AppEntry[];
   showCategories: boolean;
+  onSelectApp: (app: AppEntry) => void;
 }
 
 export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
   publishedApps,
   showCategories,
+  onSelectApp,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -101,11 +104,10 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat.name)}
-                  className={`relative inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
-                    active
+                  className={`relative inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${active
                       ? 'text-white'
                       : 'border border-rvsslate/20 bg-white text-rvsslate hover:border-rvsmaroon'
-                  }`}
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -117,9 +119,8 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
                   <span className="relative z-10 flex items-center gap-2">
                     <span>{cat.label}</span>
                     <span
-                      className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                        active ? 'bg-white/20 text-white' : 'bg-rvscream text-rvsslate'
-                      }`}
+                      className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${active ? 'bg-white/20 text-white' : 'bg-rvscream text-rvsslate'
+                        }`}
                     >
                       {cat.count}
                     </span>
@@ -168,22 +169,20 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
                 return (
                   <motion.article
                     key={app.id}
-                    layout
-                    initial={{ opacity: 0, x: isReversed ? 24 : -24 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.98 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.45, ease: 'easeOut' }}
+                    viewport={{ once: true, amount: 0.05 }}
+                    transition={{ duration: 0.22, ease: 'easeOut' }}
                     className="group rounded-2xl border border-rvsslate/15 bg-white shadow-sm hover:shadow-xl hover:border-rvsmaroon/45 transition-all duration-300 overflow-hidden"
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                       {/* Visual Icon Showcase Tile (Alternates Left / Right) */}
                       <div
-                        className={`lg:col-span-4 relative flex flex-col items-center justify-center p-8 sm:p-10 bg-rvscream-soft border-b lg:border-b-0 border-rvsslate/10 overflow-hidden ${
-                          isReversed
+                        className={`lg:col-span-4 relative flex flex-col items-center justify-center p-8 sm:p-10 bg-rvscream-soft border-b lg:border-b-0 border-rvsslate/10 overflow-hidden ${isReversed
                             ? 'lg:order-2 lg:border-l'
                             : 'lg:order-1 lg:border-r'
-                        }`}
+                          }`}
                       >
                         {/* Large Subtle Watermark Index */}
                         <span
@@ -212,20 +211,29 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
                             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                             className="relative z-10"
                           >
-                            <AppIconGraphic
-                              icon={app.icon}
-                              name={app.name}
-                              sizeClass="w-24 h-24 rounded-2xl shadow-xl border-2 border-white"
-                            />
+                            <a
+                              href={getAppPath(app)}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                onSelectApp(app);
+                              }}
+                              aria-label={`View ${app.name} details`}
+                              className="block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsmaroon"
+                            >
+                              <AppIconGraphic
+                                icon={app.icon}
+                                name={app.name}
+                                sizeClass="w-24 h-24 rounded-2xl shadow-xl border-2 border-white cursor-pointer"
+                              />
+                            </a>
                           </motion.div>
                         </div>
                       </div>
 
                       {/* Editorial App Copy & Play Store Action */}
                       <div
-                        className={`lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 ${
-                          isReversed ? 'lg:order-1' : 'lg:order-2'
-                        }`}
+                        className={`lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 ${isReversed ? 'lg:order-1' : 'lg:order-2'
+                          }`}
                       >
                         <div className="space-y-4">
                           {(app.badge || app.version) && (
@@ -245,7 +253,16 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
 
                           <div>
                             <h3 className="font-display text-2xl sm:text-3xl font-bold text-rvsslate">
-                              {app.name}
+                              <a
+                                href={getAppPath(app)}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onSelectApp(app);
+                                }}
+                                className="hover:text-rvsmaroon transition-colors focus:outline-none focus-visible:underline"
+                              >
+                                {app.name}
+                              </a>
                             </h3>
                             <p className="mt-1 text-sm sm:text-base font-semibold text-rvsmaroon">
                               {app.tagline}

@@ -4,14 +4,17 @@ import { Award, CheckCircle2, Layers, ShieldCheck, Smartphone } from 'lucide-rea
 import { AppEntry } from '../types';
 import { AppIconGraphic } from '../components/AppCard';
 import { GooglePlayBadge } from '../components/GooglePlayBadge';
+import { getAppPath } from '../utils/appRoutes';
 import { isValidHttpUrl } from '../utils/validation';
 
 interface FeaturedAppSectionProps {
   featuredApps: AppEntry[];
+  onSelectApp?: (app: AppEntry) => void;
 }
 
 export const FeaturedAppSection: React.FC<FeaturedAppSectionProps> = ({
   featuredApps,
+  onSelectApp,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -199,11 +202,22 @@ export const FeaturedAppSection: React.FC<FeaturedAppSectionProps> = ({
                       </div>
 
                       <div className="flex items-center gap-3.5">
-                        <AppIconGraphic
-                          icon={activeApp.icon}
-                          name={activeApp.name}
-                          sizeClass="w-14 h-14 rounded-xl border border-white/20"
-                        />
+                        <a
+                          href={getAppPath(activeApp)}
+                          onClick={(e) => {
+                            if (!onSelectApp) return;
+                            e.preventDefault();
+                            onSelectApp(activeApp);
+                          }}
+                          aria-label={`View ${activeApp.name} details`}
+                          className="shrink-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsgold"
+                        >
+                          <AppIconGraphic
+                            icon={activeApp.icon}
+                            name={activeApp.name}
+                            sizeClass="w-14 h-14 rounded-xl border border-white/20 hover:scale-105 transition-transform"
+                          />
+                        </a>
                         <div className="min-w-0">
                           <p className="font-display text-base font-bold text-white truncate">
                             {activeApp.name}
@@ -212,36 +226,118 @@ export const FeaturedAppSection: React.FC<FeaturedAppSectionProps> = ({
                         </div>
                       </div>
 
-                      {/* Animated Decorative Waveform Graphic */}
-                      <div className="rounded-xl bg-black/35 border border-white/10 p-3">
-                        <svg viewBox="0 0 220 44" className="w-full h-10">
-                          <path
-                            d="M0,22 L40,22 L54,22 L64,10 L74,36 L86,6 L98,32 L108,22 L152,22 L166,14 L176,30 L186,22 L220,22"
-                            fill="none"
-                            stroke="rgba(250,174,83,0.22)"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                          <motion.path
-                            d="M0,22 L40,22 L54,22 L64,10 L74,36 L86,6 L98,32 L108,22 L152,22 L166,14 L176,30 L186,22 L220,22"
-                            fill="none"
-                            stroke="#FAAE53"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            pathLength={100}
-                            strokeDasharray="100 100"
-                            animate={{ strokeDashoffset: [100, 0, -100] }}
-                            transition={{
-                              duration: 3.2,
-                              times: [0, 0.55, 1],
-                              repeat: Infinity,
-                              ease: 'easeInOut',
-                            }}
-                          />
-                        </svg>
-                      </div>
+                      {/* App-Matched Animated Feature Visual */}
+                      {activeApp.id.toLowerCase().includes('habit') ||
+                      activeApp.name.toLowerCase().includes('habit') ? (
+                        <div className="rounded-xl bg-black/35 border border-white/10 p-3.5 space-y-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2.5">
+                              {/* Animated Daily Completion Progress Ring */}
+                              <svg viewBox="0 0 36 36" className="w-8 h-8 -rotate-90 shrink-0">
+                                <circle
+                                  cx="18"
+                                  cy="18"
+                                  r="14"
+                                  fill="none"
+                                  stroke="rgba(167,139,250,0.22)"
+                                  strokeWidth="3.2"
+                                />
+                                <motion.circle
+                                  cx="18"
+                                  cy="18"
+                                  r="14"
+                                  fill="none"
+                                  stroke="#34D399"
+                                  strokeWidth="3.2"
+                                  strokeLinecap="round"
+                                  strokeDasharray="88"
+                                  animate={{ strokeDashoffset: [88, 16, 16, 88] }}
+                                  transition={{
+                                    duration: 4,
+                                    times: [0, 0.45, 0.8, 1],
+                                    repeat: Infinity,
+                                    ease: 'easeInOut',
+                                  }}
+                                />
+                              </svg>
+                              <div>
+                                <p className="text-[10px] font-bold uppercase tracking-wider text-white">
+                                  Habit Streak &amp; Ring
+                                </p>
+                                <p className="font-mono text-[9px] text-emerald-300">
+                                  100% Offline Progress
+                                </p>
+                              </div>
+                            </div>
+                            <span className="rounded bg-violet-400/15 border border-violet-400/30 px-2 py-0.5 font-mono text-[9px] font-semibold text-violet-200">
+                              7D FLOW
+                            </span>
+                          </div>
+
+                          {/* Animated 7-Day Completion Bars */}
+                          <div className="grid grid-cols-7 gap-1.5 items-end h-11 pt-1">
+                            {[
+                              { day: 'M', h: '55%' },
+                              { day: 'T', h: '78%' },
+                              { day: 'W', h: '64%' },
+                              { day: 'T', h: '92%' },
+                              { day: 'F', h: '84%' },
+                              { day: 'S', h: '70%' },
+                              { day: 'S', h: '96%' },
+                            ].map((bar, i) => (
+                              <div key={`${bar.day}-${i}`} className="flex flex-col items-center gap-1 h-full justify-end">
+                                <motion.div
+                                  initial={{ height: '18%' }}
+                                  animate={{ height: ['22%', bar.h, bar.h, '22%'] }}
+                                  transition={{
+                                    duration: 3.6,
+                                    times: [0, 0.4, 0.8, 1],
+                                    delay: i * 0.08,
+                                    repeat: Infinity,
+                                    ease: 'easeInOut',
+                                  }}
+                                  className={`w-full rounded-sm ${
+                                    i >= 5 ? 'bg-emerald-400' : 'bg-violet-400/80'
+                                  }`}
+                                />
+                                <span className="font-mono text-[8px] text-zinc-400 leading-none">
+                                  {bar.day}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="rounded-xl bg-black/35 border border-white/10 p-3">
+                          <svg viewBox="0 0 220 44" className="w-full h-10">
+                            <path
+                              d="M0,22 L40,22 L54,22 L64,10 L74,36 L86,6 L98,32 L108,22 L152,22 L166,14 L176,30 L186,22 L220,22"
+                              fill="none"
+                              stroke="rgba(250,174,83,0.22)"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                            <motion.path
+                              d="M0,22 L40,22 L54,22 L64,10 L74,36 L86,6 L98,32 L108,22 L152,22 L166,14 L176,30 L186,22 L220,22"
+                              fill="none"
+                              stroke="#FAAE53"
+                              strokeWidth="2.2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              pathLength={100}
+                              strokeDasharray="100 100"
+                              animate={{ strokeDashoffset: [100, 0, -100] }}
+                              transition={{
+                                duration: 3.2,
+                                times: [0, 0.55, 1],
+                                repeat: Infinity,
+                                ease: 'easeInOut',
+                              }}
+                            />
+                          </svg>
+                        </div>
+                      )}
 
                       {(activeApp.version || activeApp.releaseDate || activeApp.developer) && (
                         <div className="pt-2 border-t border-white/10 space-y-1 text-[11px] text-zinc-300">

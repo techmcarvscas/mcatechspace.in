@@ -1,7 +1,40 @@
 {
   "version": 1,
-  "lastUpdated": "2026-11-27",
+  "lastUpdated": "2026-12-05",
   "apps": [
+    {
+      "id": "com-dhanyakannan-habitflow",
+      "name": "HabitFlow",
+      "tagline": "Clean, intentional, 100% offline daily habit tracker.",
+      "shortDescription": "HabitFlow is a clean, intentional, and 100% offline habit tracker designed to help you build positive daily habits, maintain momentum, and achieve your personal goals with zero clutter.",
+      "description": "100% OFFLINE & PRIVACY-FIRST\nYour data stays entirely on your device. HabitFlow does not require accounts, sign-ins, or an internet connection. Your habits, notes, and progress are stored securely on local device storage.\n\nStart small, stay consistent, and take control of your daily routines with HabitFlow.",
+      "icon": "/apps/icons/habit-flow.jpg",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.dhanyakannan.habitflow",
+      "category": "Lifestyle",
+      "platform": [
+        "Android"
+      ],
+      "status": "published",
+      "featured": true,
+      "releaseDate": "",
+      "version": "",
+      "technologies": [],
+      "features": [
+        "Daily Habit Checklist: Easily log your daily completions with an intuitive, clean interface. Filter by Pending, Done, or All.",
+        "Visual Streaks & Rings: Monitor your consistency with dynamic streak counts and a daily completion progress ring.",
+        "Custom Categories & Aesthetics: Organize habits into Health, Fitness, Learning, Productivity, Personal Growth, and Lifestyle with 24 custom icons and 12 calm color themes.",
+        "Interactive Monthly Calendar: View past consistency at a glance with color-coded status indicators and retroactively log or edit past days.",
+        "Progress Analytics & Charts: Inspect your 7-day completion rates and milestone metrics to see how far you've come.",
+        "Motivational Badges & Achievements: Unlock milestone badges as you reach 3-day, 7-day, 14-day, and 30-day streaks.",
+        "Smart Offline Reminders: Set scheduled daily notification alerts right on your phone without relying on remote servers.",
+        "Easy Data Backup & Restore: Export your complete habit data to a JSON backup file anytime, or restore it onto another device in seconds.",
+        "Dark & Light Modes: Thoughtfully designed soft cream and dark themes that are gentle on your eyes at any hour."
+      ],
+      "screenshots": [],
+      "developer": "",
+      "badge": "",
+      "displayOrder": 1
+    },
     {
       "id": "com-ram-healthtracker",
       "name": "Health Tracker",
@@ -11,28 +44,9 @@
       "icon": "/apps/icons/health-tracker.jpg",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.ram.healthtracker",
       "category": "Lifestyle",
-      "platform": ["Android"],
-      "status": "published",
-      "featured": true,
-      "releaseDate": "",
-      "version": "",
-      "technologies": [],
-      "features": [],
-      "screenshots": [],
-      "developer": "",
-      "badge": "",
-      "displayOrder": 1
-    },
-    {
-      "id": "com-aravinth-calcpro",
-      "name": "Calc Pro",
-      "tagline": "Fast, precision arithmetic in a sleek dark interface.",
-      "shortDescription": "A focused everyday calculator crafted for quick, reliable calculations with high-contrast controls, crisp typography, and effortless single-hand usability.",
-      "description": "",
-      "icon": "/apps/icons/calc-pro.jpg",
-      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.aravinth.calcpro",
-      "category": "Utility",
-      "platform": ["Android"],
+      "platform": [
+        "Android"
+      ],
       "status": "published",
       "featured": false,
       "releaseDate": "",
@@ -45,15 +59,17 @@
       "displayOrder": 2
     },
     {
-      "id": "com-gunachandru-pockettrack",
-      "name": "PocketTrack",
-      "tagline": "Track expenses, budgets, and daily spending effortlessly.",
-      "shortDescription": "A sleek personal finance and wallet companion built to record everyday expenses, monitor spending patterns, and keep monthly budgets organized.",
+      "id": "com-aravinth-calcpro",
+      "name": "Calc Pro",
+      "tagline": "Fast, precision arithmetic in a sleek dark interface.",
+      "shortDescription": "A focused everyday calculator crafted for quick, reliable calculations with high-contrast controls, crisp typography, and effortless single-hand usability.",
       "description": "",
-      "icon": "/apps/icons/pocket-track.jpg",
-      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.gunachandru.pockettrack",
-      "category": "Finance",
-      "platform": ["Android"],
+      "icon": "/apps/icons/calc-pro.jpg",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.aravinth.calcpro",
+      "category": "Utility",
+      "platform": [
+        "Android"
+      ],
       "status": "published",
       "featured": false,
       "releaseDate": "",
@@ -66,15 +82,17 @@
       "displayOrder": 3
     },
     {
-      "id": "com-eventapp-gatherly",
-      "name": "Gatherly",
-      "tagline": "Plan events, manage schedules, and coordinate gatherings.",
-      "shortDescription": "An event management companion crafted to organize event calendars, coordinate passes and schedules, and simplify group gatherings seamlessly.",
+      "id": "com-gunachandru-pockettrack",
+      "name": "PocketTrack",
+      "tagline": "Track expenses, budgets, and daily spending effortlessly.",
+      "shortDescription": "A sleek personal finance and wallet companion built to record everyday expenses, monitor spending patterns, and keep monthly budgets organized.",
       "description": "",
-      "icon": "/apps/icons/gatherly.jpg",
-      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.eventapp.gatherly",
-      "category": "Productivity",
-      "platform": ["Android"],
+      "icon": "/apps/icons/pocket-track.jpg",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.gunachandru.pockettrack",
+      "category": "Finance",
+      "platform": [
+        "Android"
+      ],
       "status": "published",
       "featured": false,
       "releaseDate": "",
@@ -87,15 +105,17 @@
       "displayOrder": 4
     },
     {
-      "id": "com-dhanyakannan-habitflow",
-      "name": "HabitFlow",
-      "tagline": "Build steady daily routines and nurture lasting habits.",
-      "shortDescription": "A calm habit-building companion designed to structure everyday routines, encourage steady consistency, and visualize continuous personal growth.",
+      "id": "com-eventapp-gatherly",
+      "name": "Event Management",
+      "tagline": "Plan events, manage schedules, and coordinate gatherings.",
+      "shortDescription": "An event management companion crafted to organize event calendars, coordinate passes and schedules, and simplify group gatherings seamlessly.",
       "description": "",
-      "icon": "/apps/icons/habit-flow.jpg",
-      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.dhanyakannan.habitflow",
-      "category": "Lifestyle",
-      "platform": ["Android"],
+      "icon": "/apps/icons/gatherly.jpg",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.eventapp.gatherly",
+      "category": "Productivity",
+      "platform": [
+        "Android"
+      ],
       "status": "published",
       "featured": false,
       "releaseDate": "",

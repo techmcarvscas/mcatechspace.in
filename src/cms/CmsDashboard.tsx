@@ -825,12 +825,11 @@ export const CmsDashboard: React.FC<CmsDashboardProps> = ({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {(
                   [
                     { key: 'showFeaturedSection', label: 'Show Featured Section' },
                     { key: 'showCategories', label: 'Show Category Filters' },
-                    { key: 'showLabProcessSection', label: 'Show Lab Process Section' },
                     { key: 'showReleasesSection', label: 'Show Releases Section' },
                   ] as const
                 ).map((toggle) => (

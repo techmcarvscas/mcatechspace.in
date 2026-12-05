@@ -20,7 +20,7 @@
     ],
     "description": "A student-led initiative by the Master of Computer Applications (MCA) students at RVS College of Arts and Science, turning innovative ideas into real-world Android applications on Google Play Store.",
     "primaryCtaLabel": "Explore Our Apps",
-    "secondaryCtaLabel": "About Our Lab"
+    "secondaryCtaLabel": "About Department"
   },
   "about": {
     "headlineLines": [
@@ -52,7 +52,7 @@
     "showCategories": true,
     "showFeaturedSection": true,
     "showReleasesSection": true,
-    "showLabProcessSection": true
+    "showLabProcessSection": false
   },
   "theme": {
     "accentColor": "#7C0201",
