@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-05",
+  "lastUpdated": "2026-12-06",
   "apps": [
     {
       "id": "com-dhanyakannan-habitflow",
@@ -36,6 +36,38 @@
       "displayOrder": 1
     },
     {
+      "id": "com-eventapp-gatherly",
+      "name": "Event Management",
+      "tagline": "Discover, Book and Manage Events",
+      "shortDescription": "Make event discovery and booking simple with the Event Management app—a convenient, user-friendly platform designed for both organizers and attendees to explore upcoming events, view complete event details, and book preferred events effortlessly.",
+      "description": "Our app brings together organized event information, easy event discovery, and convenient ticket and booking management in one place, making planning and participating in events easier.\n\nWHY CHOOSE EVENT MANAGEMENT?\nSimple and user-friendly interface.\nEasy event discovery.\nConvenient booking management.\nOrganized event information.\nDesigned for both event organizers and attendees.\n\nDownload Event Management and make planning and participating in events easier!",
+      "icon": "/apps/icons/gatherly.jpg",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.eventapp.gatherly",
+      "category": "Productivity",
+      "platform": [
+        "Android"
+      ],
+      "status": "published",
+      "featured": false,
+      "releaseDate": "",
+      "version": "",
+      "technologies": [],
+      "features": [
+        "User Login: Secure user registration and login.",
+        "Discover Events: Explore available and upcoming events.",
+        "Event Details: View event descriptions, dates, times, and locations.",
+        "Event Booking: Book your preferred events easily.",
+        "Ticket Management: View and manage your event bookings.",
+        "User Profile: Manage your personal account information.",
+        "Admin Dashboard: Administrators can create, update, and manage events.",
+        "Booking Management: Manage and track event bookings."
+      ],
+      "screenshots": [],
+      "developer": "",
+      "badge": "",
+      "displayOrder": 2
+    },
+    {
       "id": "com-ram-healthtracker",
       "name": "Health Tracker",
       "tagline": "Track daily wellness, habits, and vitals in one place.",
@@ -56,7 +88,7 @@
       "screenshots": [],
       "developer": "",
       "badge": "",
-      "displayOrder": 2
+      "displayOrder": 3
     },
     {
       "id": "com-aravinth-calcpro",
@@ -79,7 +111,7 @@
       "screenshots": [],
       "developer": "",
       "badge": "",
-      "displayOrder": 3
+      "displayOrder": 4
     },
     {
       "id": "com-gunachandru-pockettrack",
@@ -90,29 +122,6 @@
       "icon": "/apps/icons/pocket-track.jpg",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.gunachandru.pockettrack",
       "category": "Finance",
-      "platform": [
-        "Android"
-      ],
-      "status": "published",
-      "featured": false,
-      "releaseDate": "",
-      "version": "",
-      "technologies": [],
-      "features": [],
-      "screenshots": [],
-      "developer": "",
-      "badge": "",
-      "displayOrder": 4
-    },
-    {
-      "id": "com-eventapp-gatherly",
-      "name": "Event Management",
-      "tagline": "Plan events, manage schedules, and coordinate gatherings.",
-      "shortDescription": "An event management companion crafted to organize event calendars, coordinate passes and schedules, and simplify group gatherings seamlessly.",
-      "description": "",
-      "icon": "/apps/icons/gatherly.jpg",
-      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.eventapp.gatherly",
-      "category": "Productivity",
       "platform": [
         "Android"
       ],

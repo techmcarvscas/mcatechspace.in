@@ -9,6 +9,7 @@ import {
   clearAllDrafts,
   getPreviewDraftsPref,
   getSavedSyncStatus,
+  isCmsSessionActive,
   loadDraftApps,
   loadDraftReleases,
   loadDraftSiteConfig,
@@ -174,13 +175,14 @@ export function useLabData() {
     }));
   }, []);
 
-  const activeConfig = state.previewDraftsOnPublic
+  const allowDraftPreview = state.previewDraftsOnPublic && isCmsSessionActive();
+  const activeConfig = allowDraftPreview
     ? state.draftConfig ?? state.publishedConfig
     : state.publishedConfig;
-  const activeApps = state.previewDraftsOnPublic
+  const activeApps = allowDraftPreview
     ? state.draftApps ?? state.publishedApps
     : state.publishedApps;
-  const activeReleases = state.previewDraftsOnPublic
+  const activeReleases = allowDraftPreview
     ? state.draftReleases ?? state.publishedReleases
     : state.publishedReleases;
 

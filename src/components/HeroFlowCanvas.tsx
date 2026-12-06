@@ -350,7 +350,7 @@ const GatherlyScreen: React.FC<{ app: AppEntry }> = ({ app }) => (
             {app.name}
           </p>
           <p className="font-mono text-[9px] text-rvsgold uppercase tracking-wider">
-            Event Planner
+            Discover &amp; Book
           </p>
         </div>
       </div>
@@ -361,14 +361,14 @@ const GatherlyScreen: React.FC<{ app: AppEntry }> = ({ app }) => (
 
     <div className="rounded-2xl border border-rvsgold/30 bg-white/[0.05] p-3.5 space-y-2.5">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[9px] uppercase text-rvsgold">Event Schedule</span>
+        <span className="font-mono text-[9px] uppercase text-rvsgold">Book &amp; Manage Events</span>
         <Ticket className="w-3.5 h-3.5 text-rvsgold" />
       </div>
       <p className="text-xs font-semibold text-white leading-snug">
-        Coordinate sessions, passes, and event timelines effortlessly.
+        Explore upcoming events, view event details, and book easily.
       </p>
       <div className="flex items-center gap-1.5 pt-0.5">
-        {['Dates', 'Passes', 'Guests'].map((pill) => (
+        {['Discover', 'Booking', 'Tickets'].map((pill) => (
           <span
             key={pill}
             className="rounded-md bg-purple-500/25 border border-purple-400/30 px-2 py-0.5 text-[9px] font-semibold text-purple-200"
@@ -381,8 +381,8 @@ const GatherlyScreen: React.FC<{ app: AppEntry }> = ({ app }) => (
 
     <div className="space-y-2">
       {[
-        { title: 'Timeline & Agenda', meta: 'Ready' },
-        { title: 'Pass Coordination', meta: 'Active' },
+        { title: 'Upcoming Events', meta: 'Explore' },
+        { title: 'Ticket Management', meta: 'Booked' },
       ].map((item) => (
         <div
           key={item.title}

@@ -19,11 +19,15 @@ function githubPagesAppRoutesPlugin(): Plugin {
       // Pre-create direct static directories for each published app route (e.g. /habitflow -> dist/habitflow/index.html)
       if (fs.existsSync(appsJsonPath)) {
         const raw = JSON.parse(fs.readFileSync(appsJsonPath, 'utf-8')) as {
-          apps?: Array<{ name?: string; status?: string }>;
+          apps?: Array<{ id?: string; name?: string; status?: string }>;
         };
         for (const app of raw.apps ?? []) {
           if (app.status !== 'published' || !app.name) continue;
-          const slug = app.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const cleanName = app.name.toLowerCase().replace(/[^a-z0-9]/g, '');
+          const slug =
+            app.id === 'com-eventapp-gatherly' || cleanName === 'eventmanagement'
+              ? 'event-management'
+              : cleanName;
           if (!slug) continue;
           const routeDir = path.join(distDir, slug);
           fs.mkdirSync(routeDir, { recursive: true });

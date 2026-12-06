@@ -117,7 +117,7 @@ export const FeaturedAppSection: React.FC<FeaturedAppSectionProps> = ({
                   </div>
 
                   <p className="text-sm sm:text-base leading-relaxed text-zinc-200 max-w-2xl">
-                    {activeApp.description || activeApp.shortDescription}
+                    {activeApp.shortDescription || activeApp.description}
                   </p>
 
                   {/* Features or Architecture Highlights */}

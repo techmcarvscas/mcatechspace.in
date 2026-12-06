@@ -2,9 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
-  ArrowUpRight,
   CheckCircle2,
-  ExternalLink,
   Layers,
   ShieldCheck,
   Smartphone,
@@ -21,6 +19,7 @@ interface AppDetailPageProps {
 
 export const AppDetailPage: React.FC<AppDetailPageProps> = ({ app, onBack }) => {
   const hasValidUrl = isValidHttpUrl(app.playStoreUrl);
+  const hasPrivacySection = /OFFLINE|PRIVACY/i.test(app.description);
 
   const paragraphs = (app.description || app.shortDescription)
     .split(/\n\s*\n/)
@@ -97,7 +96,7 @@ export const AppDetailPage: React.FC<AppDetailPageProps> = ({ app, onBack }) => 
                   About This App
                 </span>
                 <h2 className="mt-1 font-display text-2xl font-bold text-rvsslate">
-                  Overview &amp; Privacy
+                  {hasPrivacySection ? 'Overview & Privacy' : 'Overview & Highlights'}
                 </h2>
               </div>
 
@@ -112,18 +111,43 @@ export const AppDetailPage: React.FC<AppDetailPageProps> = ({ app, onBack }) => 
                   const lines = para.split('\n').map((l) => l.trim()).filter(Boolean);
                   const hasHeading = lines.length > 1 && lines[0] === lines[0].toUpperCase();
                   if (hasHeading) {
+                    const isPrivacyBox = /OFFLINE|PRIVACY/i.test(lines[0]);
+                    if (isPrivacyBox) {
+                      return (
+                        <div
+                          key={idx}
+                          className="rounded-xl border border-emerald-700/20 bg-emerald-50/70 p-4 sm:p-5 space-y-1.5"
+                        >
+                          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-900">
+                            <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                            <span>{lines[0]}</span>
+                          </div>
+                          <p className="text-sm text-zinc-700 leading-relaxed">
+                            {lines.slice(1).join(' ')}
+                          </p>
+                        </div>
+                      );
+                    }
                     return (
                       <div
                         key={idx}
-                        className="rounded-xl border border-emerald-700/20 bg-emerald-50/70 p-4 sm:p-5 space-y-1.5"
+                        className="rounded-xl border border-rvsmaroon/20 bg-rvscream-soft/80 p-4 sm:p-5 space-y-2.5"
                       >
-                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-900">
-                          <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rvsmaroon">
+                          <CheckCircle2 className="w-4 h-4 text-rvsmaroon shrink-0" />
                           <span>{lines[0]}</span>
                         </div>
-                        <p className="text-sm text-zinc-700 leading-relaxed">
-                          {lines.slice(1).join(' ')}
-                        </p>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">
+                          {lines.slice(1).map((item, itemIdx) => (
+                            <li
+                              key={itemIdx}
+                              className="flex items-start gap-2 text-sm text-zinc-700 leading-relaxed"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5 text-rvsmaroon shrink-0 mt-1" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     );
                   }
@@ -194,23 +218,12 @@ export const AppDetailPage: React.FC<AppDetailPageProps> = ({ app, onBack }) => 
             </div>
 
             {hasValidUrl && (
-              <div className="space-y-3 pt-2">
+              <div className="pt-2">
                 <GooglePlayBadge
                   href={app.playStoreUrl}
                   appName={app.name}
                   className="w-full justify-center"
                 />
-
-                <a
-                  href={app.playStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5 text-xs font-semibold text-rvsmaroon hover:underline text-center"
-                >
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  <span>Open Official Google Play Listing</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                </a>
               </div>
             )}
           </aside>
@@ -228,7 +241,13 @@ export const AppDetailPage: React.FC<AppDetailPageProps> = ({ app, onBack }) => 
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div
+              className={`grid gap-4 sm:gap-5 ${
+                app.features.length % 3 !== 0 && app.features.length % 2 === 0
+                  ? 'grid-cols-1 sm:grid-cols-2'
+                  : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
               {app.features.map((feat) => {
                 const colonIndex = feat.indexOf(':');
                 const title = colonIndex > 0 ? feat.slice(0, colonIndex).trim() : '';
