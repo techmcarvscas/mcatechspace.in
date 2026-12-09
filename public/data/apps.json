@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-06",
+  "lastUpdated": "2026-12-09",
   "apps": [
     {
       "id": "com-dhanyakannan-habitflow",
@@ -68,6 +68,36 @@
       "displayOrder": 2
     },
     {
+      "id": "com-gunachandru-pockettrack",
+      "name": "PocketTrack",
+      "tagline": "Personal Expense Tracker",
+      "shortDescription": "Take control of your money with PocketTrack! PocketTrack is a simple and user-friendly personal finance app that helps you track your daily income and expenses in one place, manage your transactions, monitor your spending habits, and understand your financial activity with ease.",
+      "description": "WHY CHOOSE POCKETTRACK?\nSimple and easy-to-use interface.\nConvenient income and expense tracking.\nOrganized transaction history.\nReal-time cloud synchronization.\nPersonalized account access.\nModern design with theme options.\n\nStart managing your money smarter! Make your everyday money management easier with PocketTrack. Download PocketTrack today and take the first step towards better financial awareness!\n\nPocketTrack – Track Your Money. Manage Your Future.",
+      "icon": "/apps/icons/pocket-track.jpg",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.gunachandru.pockettrack",
+      "category": "Finance",
+      "platform": [
+        "Android"
+      ],
+      "status": "published",
+      "featured": false,
+      "releaseDate": "",
+      "version": "",
+      "technologies": [],
+      "features": [
+        "Dashboard: View your total income and expenses, monitor your available balance, and get a quick overview of your financial activity.",
+        "Income & Expense Management: Easily add income and expense transactions, edit transaction details whenever needed, delete transactions you no longer need, and organize transactions using categories.",
+        "Transaction History: View your previous transactions, keep track of your financial activities, and review income and expenses in one place.",
+        "Cloud Synchronization: Secure account registration and login, cloud-based transaction storage, and real-time synchronization of transaction data.",
+        "Account Management: Create your personal account, sign in using email and password, reset your password when needed, and manage your account and sign out easily.",
+        "Light & Dark Mode: Choose between Light Mode and Dark Mode to enjoy a clean and comfortable interface with a modern Purple and Indigo design."
+      ],
+      "screenshots": [],
+      "developer": "",
+      "badge": "",
+      "displayOrder": 3
+    },
+    {
       "id": "com-ram-healthtracker",
       "name": "Health Tracker",
       "tagline": "Track daily wellness, habits, and vitals in one place.",
@@ -88,7 +118,7 @@
       "screenshots": [],
       "developer": "",
       "badge": "",
-      "displayOrder": 3
+      "displayOrder": 4
     },
     {
       "id": "com-aravinth-calcpro",
@@ -99,29 +129,6 @@
       "icon": "/apps/icons/calc-pro.jpg",
       "playStoreUrl": "https://play.google.com/store/apps/details?id=com.aravinth.calcpro",
       "category": "Utility",
-      "platform": [
-        "Android"
-      ],
-      "status": "published",
-      "featured": false,
-      "releaseDate": "",
-      "version": "",
-      "technologies": [],
-      "features": [],
-      "screenshots": [],
-      "developer": "",
-      "badge": "",
-      "displayOrder": 4
-    },
-    {
-      "id": "com-gunachandru-pockettrack",
-      "name": "PocketTrack",
-      "tagline": "Track expenses, budgets, and daily spending effortlessly.",
-      "shortDescription": "A sleek personal finance and wallet companion built to record everyday expenses, monitor spending patterns, and keep monthly budgets organized.",
-      "description": "",
-      "icon": "/apps/icons/pocket-track.jpg",
-      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.gunachandru.pockettrack",
-      "category": "Finance",
       "platform": [
         "Android"
       ],

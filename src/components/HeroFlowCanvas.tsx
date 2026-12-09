@@ -279,7 +279,7 @@ const PocketTrackScreen: React.FC<{ app: AppEntry; reducedMotion: boolean | null
             {app.name}
           </p>
           <p className="font-mono text-[9px] text-emerald-300 uppercase tracking-wider">
-            Smart Wallet
+            Expense Tracker
           </p>
         </div>
       </div>
@@ -290,10 +290,10 @@ const PocketTrackScreen: React.FC<{ app: AppEntry; reducedMotion: boolean | null
 
     <div className="rounded-2xl border border-emerald-400/25 bg-white/[0.05] p-3.5 space-y-2.5">
       <div className="flex items-center justify-between text-[9px] font-mono">
-        <span className="text-zinc-400 uppercase">Spending Overview</span>
+        <span className="text-zinc-400 uppercase">Dashboard Balance</span>
         <span className="inline-flex items-center gap-1 text-emerald-300 font-semibold">
           <TrendingUp className="w-3 h-3" />
-          TRACKED
+          LIVE SYNC
         </span>
       </div>
       <div className="grid grid-cols-5 items-end gap-1.5 h-14 pt-1">
@@ -313,8 +313,8 @@ const PocketTrackScreen: React.FC<{ app: AppEntry; reducedMotion: boolean | null
 
     <div className="space-y-2">
       {[
-        { label: 'Daily Expense Log', tag: 'Organized' },
-        { label: 'Category Budgets', tag: 'Synced' },
+        { label: 'Income & Expenses', tag: 'Logged' },
+        { label: 'Transaction History', tag: 'Cloud' },
       ].map((row) => (
         <div
           key={row.label}
