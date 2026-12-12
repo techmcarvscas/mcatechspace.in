@@ -1,10 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Building2, Code2, Layers, ShieldCheck, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Building2, Code2, Layers, ShieldCheck, Smartphone, Users } from 'lucide-react';
 import { SiteConfig } from '../types';
+import { FACULTY_ROUTE } from '../utils/appRoutes';
 
 interface AboutDepartmentSectionProps {
   config: SiteConfig;
+  onNavigatePath?: (path: string) => void;
 }
 
 const DEFAULT_DEPARTMENT = {
@@ -54,8 +56,18 @@ const DEPARTMENT_PILLARS = [
   },
 ];
 
-export const AboutDepartmentSection: React.FC<AboutDepartmentSectionProps> = ({ config }) => {
+export const AboutDepartmentSection: React.FC<AboutDepartmentSectionProps> = ({
+  config,
+  onNavigatePath,
+}) => {
   const dept = { ...DEFAULT_DEPARTMENT, ...config.department };
+
+  const handleFacultyClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (onNavigatePath) {
+      e.preventDefault();
+      onNavigatePath(FACULTY_ROUTE);
+    }
+  };
 
   return (
     <section
@@ -174,6 +186,39 @@ export const AboutDepartmentSection: React.FC<AboutDepartmentSectionProps> = ({ 
             })}
           </div>
         </div>
+
+        {/* Faculty CTA Strip */}
+        <motion.div
+          initial={{ opacity: 0.92, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-rvsslate/15 bg-white px-5 py-4 sm:px-6 shadow-sm"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="h-10 w-10 shrink-0 rounded-xl bg-rvsmaroon/10 text-rvsmaroon flex items-center justify-center">
+              <Users className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="font-display text-sm sm:text-base font-bold text-rvsslate">
+                Academic Mentors &amp; Educators
+              </p>
+              <p className="text-xs sm:text-sm text-zinc-600">
+                Explore the faculty guiding our MCA curriculum, code reviews, and student app studio.
+              </p>
+            </div>
+          </div>
+
+          <a
+            href={FACULTY_ROUTE}
+            onClick={handleFacultyClick}
+            className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-rvsmaroon px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-white hover:bg-rvsmaroon-dark transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-rvsgold"
+          >
+            <Users className="w-4 h-4 text-rvsgold" />
+            <span>Meet our Faculty</span>
+            <ArrowUpRight className="w-4 h-4 text-rvsgold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );

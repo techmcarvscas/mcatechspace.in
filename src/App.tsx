@@ -232,7 +232,10 @@ return (
             <>
               <HeroSection config={activeConfig} publishedApps={publishedApps} />
 
-              <AboutDepartmentSection config={activeConfig} />
+              <AboutDepartmentSection
+                config={activeConfig}
+                onNavigatePath={navigateToPath}
+              />
 
               <VisionMissionSection config={activeConfig} />
 
