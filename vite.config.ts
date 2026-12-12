@@ -16,6 +16,11 @@ function githubPagesAppRoutesPlugin(): Plugin {
       // SPA fallback on GitHub Pages
       fs.copyFileSync(indexHtml, path.join(distDir, '404.html'));
 
+      // Pre-create direct static directory for /faculty route
+      const facultyRouteDir = path.join(distDir, 'faculty');
+      fs.mkdirSync(facultyRouteDir, { recursive: true });
+      fs.copyFileSync(indexHtml, path.join(facultyRouteDir, 'index.html'));
+
       // Pre-create direct static directories for each published app route (e.g. /habitflow -> dist/habitflow/index.html)
       if (fs.existsSync(appsJsonPath)) {
         const raw = JSON.parse(fs.readFileSync(appsJsonPath, 'utf-8')) as {

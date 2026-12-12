@@ -60,7 +60,7 @@ export const AboutDepartmentSection: React.FC<AboutDepartmentSectionProps> = ({ 
   return (
     <section
       id="department"
-      className="relative lg:min-h-[calc(100svh-81px)] flex items-center py-10 sm:py-12 bg-rvscream border-b border-rvsslate/15 overflow-hidden"
+      className="relative w-full lg:min-h-[calc(100svh-81px)] flex items-center py-10 sm:py-12 bg-rvscream border-b border-rvsslate/15 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full space-y-6">
         {/* Consistent Editorial Section Header */}

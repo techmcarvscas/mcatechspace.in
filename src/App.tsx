@@ -4,7 +4,7 @@ import { AppEntry } from './types';
 import { useLabData } from './hooks/useLabData';
 import { useSecretShortcut } from './hooks/useSecretShortcut';
 import { isCmsSessionActive, setCmsSessionActive } from './utils/storage';
-import { findAppByPath, getAppPath } from './utils/appRoutes';
+import { findAppByPath, getAppPath, isFacultyPath } from './utils/appRoutes';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
@@ -17,6 +17,7 @@ import { FinalCtaSection } from './sections/FinalCtaSection';
 import { Footer } from './components/Footer';
 import { LegalDocType, LegalModal } from './components/LegalModal';
 import { AppDetailPage } from './components/AppDetailPage';
+import { FacultyPage } from './pages/FacultyPage';
 import { ErrorBoundaryState } from './components/ErrorBoundaryState';
 import { SecretLoginModal } from './cms/SecretLoginModal';
 import { CmsDashboard } from './cms/CmsDashboard';
@@ -71,10 +72,23 @@ export function App() {
       .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
   }, [activeApps]);
 
-  const selectedApp = useMemo(
-    () => findAppByPath(publishedApps, currentPath),
-    [publishedApps, currentPath]
+  const facultyRouteActive = useMemo(
+    () => isFacultyPath(currentPath),
+    [currentPath]
   );
+
+  const selectedApp = useMemo(
+    () => (facultyRouteActive ? null : findAppByPath(publishedApps, currentPath)),
+    [facultyRouteActive, publishedApps, currentPath]
+  );
+
+  const navigateToPath = useCallback((path: string) => {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
 
   const navigateToApp = useCallback((app: AppEntry) => {
     const nextPath = getAppPath(app);
@@ -114,6 +128,10 @@ export function App() {
   // Dynamically sync document SEO title, description, canonical URL from JSON
   useEffect(() => {
     if (!activeConfig?.seo) return;
+    if (facultyRouteActive) {
+      document.title = `Faculty | ${activeConfig.institutionName}`;
+      return;
+    }
     if (selectedApp) {
       document.title = `${selectedApp.name} | ${activeConfig.institutionName}`;
       return;
@@ -134,7 +152,7 @@ export function App() {
       }
       canonical.setAttribute('href', activeConfig.seo.canonicalUrl);
     }
-}, [activeConfig, selectedApp]);
+}, [activeConfig, selectedApp, facultyRouteActive]);
 
 const featuredApps = useMemo(
   () => publishedApps.filter((app) => app.featured),
@@ -173,7 +191,7 @@ const showReleases =
 
 return (
   <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-rvscream text-rvsslate relative overflow-x-clip">
+    <div className="min-h-screen w-full bg-rvscream text-rvsslate relative overflow-x-clip">
       <ScrollProgress />
 
       {/* Subtle Admin Draft Banner ONLY when administrator explicitly toggles Preview Drafts */}
@@ -193,12 +211,19 @@ return (
       <Navbar
         config={activeConfig}
         hasReleases={showReleases}
-        isSubRoute={Boolean(selectedApp)}
+        isSubRoute={Boolean(selectedApp) || facultyRouteActive}
+        isFacultyRoute={facultyRouteActive}
         onNavigateSection={navigateHomeSection}
+        onNavigatePath={navigateToPath}
       />
 
-        <main>
-          {selectedApp ? (
+        <main className="w-full">
+          {facultyRouteActive ? (
+            <FacultyPage
+              config={activeConfig}
+              onNavigateHome={navigateHomeSection}
+            />
+          ) : selectedApp ? (
             <AppDetailPage
               app={selectedApp}
               onBack={() => navigateHomeSection('#apps')}
@@ -234,8 +259,10 @@ return (
       <Footer
         config={activeConfig}
         hasReleases={showReleases}
-        isSubRoute={Boolean(selectedApp)}
+        isSubRoute={Boolean(selectedApp) || facultyRouteActive}
+        isFacultyRoute={facultyRouteActive}
         onNavigateSection={navigateHomeSection}
+        onNavigatePath={navigateToPath}
         onOpenLegal={setLegalDoc}
       />
 

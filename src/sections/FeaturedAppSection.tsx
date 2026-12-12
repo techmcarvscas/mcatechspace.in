@@ -28,7 +28,7 @@ export const FeaturedAppSection: React.FC<FeaturedAppSectionProps> = ({
   return (
     <section
       id="featured"
-      className="relative py-12 sm:py-16 bg-white border-b border-rvsslate/15 overflow-hidden"
+      className="relative w-full py-12 sm:py-16 bg-white border-b border-rvsslate/15 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div

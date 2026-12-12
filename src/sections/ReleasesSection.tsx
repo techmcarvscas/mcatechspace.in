@@ -16,7 +16,7 @@ export const ReleasesSection: React.FC<ReleasesSectionProps> = ({ releases }) =>
   return (
     <section
       id="releases"
-      className="relative py-12 sm:py-16 border-t border-rvsslate/15 bg-rvscream overflow-hidden"
+      className="relative w-full py-12 sm:py-16 border-t border-rvsslate/15 bg-rvscream overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div

@@ -113,3 +113,26 @@ export interface ValidationResult {
   errors: string[];
 }
 
+export interface FacultyMember {
+  id: string;
+  name: string;
+  designation: string;
+  department?: string;
+  qualifications?: string;
+  specializations?: string[];
+  highlightedSpecializations?: string[];
+  email?: string;
+  phone?: string;
+  experience?: string;
+  bio?: string;
+  photo?: string;
+  status?: 'published' | 'draft';
+  displayOrder: number;
+}
+
+export interface FacultyDataFile {
+  version: number;
+  lastUpdated: string;
+  faculty: FacultyMember[];
+}
+

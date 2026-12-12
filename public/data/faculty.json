@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-12-11",
+  "faculty": [
+    {
+      "id": "dr-p-navaneetham",
+      "name": "Dr. P. Navaneetham",
+      "designation": "Director",
+      "department": "School of Computer Studies",
+      "qualifications": "M.Sc., M.Phil., Ph.D.",
+      "specializations": [
+        "Image Processing"
+      ],
+      "email": "director_scs@rvsgroup.com",
+      "phone": "+91 9865370999",
+      "experience": "",
+      "bio": "",
+      "photo": "",
+      "status": "published",
+      "displayOrder": 1
+    },
+    {
+      "id": "dr-g-purusothaman",
+      "name": "Dr. G. Purusothaman",
+      "designation": "Associate Professor and Head - MCA",
+      "department": "Department of MCA",
+      "qualifications": "M.Sc.(IT), PGDE-com., M.Phil.(CS), Ph.D.(CS)",
+      "specializations": [
+        "Data mining"
+      ],
+      "email": "purusothaman@rvsgroup.com",
+      "phone": "+91 9952646133",
+      "experience": "",
+      "bio": "",
+      "photo": "",
+      "status": "published",
+      "displayOrder": 2
+    },
+    {
+      "id": "mr-l-velava",
+      "name": "Mr. L. Velava",
+      "designation": "Assistant Professor (MCA)",
+      "department": "Department of MCA",
+      "qualifications": "MCA.",
+      "specializations": [
+        "Full Stack (Node.js)",
+        "Business Analytics",
+        "Cybersecurity",
+        "Google IT Support",
+        "Data Science"
+      ],
+      "highlightedSpecializations": [
+        "Full Stack (Node.js)"
+      ],
+      "email": "velava@rvsgroup.com",
+      "phone": "+91 82208 03380",
+      "experience": "",
+      "bio": "",
+      "photo": "",
+      "status": "published",
+      "displayOrder": 3
+    },
+    {
+      "id": "mr-k-jegan",
+      "name": "Mr. K. Jegan",
+      "designation": "Assistant Professor (MCA)",
+      "department": "Department of MCA",
+      "qualifications": "MCA.",
+      "specializations": [
+        "Full-stack Development (JavaScript, CSS, HTML5)"
+      ],
+      "email": "jegankarthi@rvsgroup.com",
+      "phone": "+91 95784 03906",
+      "experience": "",
+      "bio": "",
+      "photo": "",
+      "status": "published",
+      "displayOrder": 4
+    },
+    {
+      "id": "mrs-swathy-k",
+      "name": "Mrs. Swathy K",
+      "designation": "Assistant Professor",
+      "department": "Department of MCA",
+      "qualifications": "B.Tech(IT), MCA.",
+      "specializations": [
+        "Full stack (MERN)"
+      ],
+      "email": "swathy@rvsgroup.com",
+      "phone": "+91 9842386383",
+      "experience": "",
+      "bio": "",
+      "photo": "",
+      "status": "published",
+      "displayOrder": 5
+    }
+  ]
+}

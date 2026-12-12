@@ -13,7 +13,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ config, publishedApps 
   return (
     <section
       id="home"
-      className="relative hero-contour-bg text-white border-b-4 border-rvsgold overflow-hidden"
+      className="relative w-full hero-contour-bg text-white border-b-4 border-rvsgold overflow-hidden"
     >
       {/* First Screen: Hero Wordings fit cleanly in 100svh on mobile; desktop adds the 3D phone side-by-side */}
       <div className="min-h-[100svh] flex flex-col justify-center pt-[80px] sm:pt-[90px]">

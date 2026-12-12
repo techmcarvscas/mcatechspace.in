@@ -28,18 +28,18 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
   const logoSrc = isLight ? rvsLogo : rvsLogoWhite;
 
   return (
-    <div className="inline-flex items-center gap-3 sm:gap-3.5 select-none">
+    <div className="inline-flex items-center gap-2.5 sm:gap-3.5 select-none max-w-full min-w-0">
       <img
         src={logoSrc}
         alt="RVS College of Arts and Science logo"
         className={`${sizeClasses} object-contain shrink-0`}
       />
-      <div className="flex flex-col leading-none">
+      <div className="flex flex-col leading-none min-w-0">
         <span
           style={collegeTitle ? { fontFamily: "'Clearly', Georgia, serif" } : undefined}
           className={
             collegeTitle
-              ? `font-college font-normal text-base sm:text-[21px] lg:text-[22px] xl:text-[26px] 2xl:text-[28px] leading-tight tracking-normal antialiased sm:whitespace-nowrap ${
+              ? `font-college font-normal text-[15px] sm:text-[21px] lg:text-[22px] xl:text-[26px] 2xl:text-[28px] leading-tight tracking-normal antialiased truncate sm:overflow-visible sm:whitespace-nowrap ${
                   isLight ? 'text-rvsmaroon' : 'text-white'
                 }`
               : `font-display text-sm sm:text-base font-bold tracking-[0.03em] ${

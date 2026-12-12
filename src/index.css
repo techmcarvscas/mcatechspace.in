@@ -12,10 +12,15 @@
 
 @layer base {
   html {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
     background-color: #ede9da;
     color: #1b242f;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     scroll-padding-top: 65px;
+    overflow-x: clip;
   }
 
   @media (min-width: 640px) {
@@ -31,10 +36,19 @@
   }
 
   body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
     background-color: #ede9da;
     color: #1b242f;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     overflow-x: clip;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
   }
 }
 

@@ -22,9 +22,16 @@ export function getAppPath(app: AppEntry): string {
   return `/${getAppSlug(app)}`;
 }
 
+export const FACULTY_ROUTE = '/faculty';
+
+export function isFacultyPath(pathname: string): boolean {
+  const normalized = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  return normalized === 'faculty';
+}
+
 export function findAppByPath(apps: AppEntry[], pathname: string): AppEntry | null {
   const normalized = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-  if (!normalized) return null;
+  if (!normalized || normalized === 'faculty') return null;
   if (normalized === 'eventmanagement') {
     return apps.find((app) => getAppSlug(app) === 'event-management') ?? null;
   }

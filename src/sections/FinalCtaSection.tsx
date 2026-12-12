@@ -19,7 +19,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ config }) => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-14 sm:py-16 overflow-hidden maroon-wave-bg text-white border-t-4 border-rvsgold"
+      className="relative w-full py-14 sm:py-16 overflow-hidden maroon-wave-bg text-white border-t-4 border-rvsgold"
     >
       {/* Scroll-Driven Subtle Typographic Watermark (Sized cleanly so DEPT is fully visible) */}
       <motion.div

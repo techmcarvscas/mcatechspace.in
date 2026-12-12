@@ -27,7 +27,7 @@ export const AppDetailPage: React.FC<AppDetailPageProps> = ({ app, onBack }) => 
     .filter(Boolean);
 
   return (
-    <div className="pt-[104px] sm:pt-[116px] pb-16 sm:pb-20 bg-rvscream min-h-[calc(100svh-120px)]">
+    <div className="w-full pt-[104px] sm:pt-[116px] pb-16 sm:pb-20 bg-rvscream min-h-[calc(100svh-120px)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         {/* Back Action */}
         <div className="flex items-center">

@@ -10,7 +10,9 @@ interface FooterProps {
   config: SiteConfig;
   hasReleases: boolean;
   isSubRoute?: boolean;
+  isFacultyRoute?: boolean;
   onNavigateSection?: (hash: string) => void;
+  onNavigatePath?: (path: string) => void;
   onOpenLegal: (doc: Exclude<LegalDocType, null>) => void;
 }
 
@@ -18,7 +20,9 @@ export const Footer: React.FC<FooterProps> = ({
   config,
   hasReleases,
   isSubRoute = false,
+  isFacultyRoute = false,
   onNavigateSection,
+  onNavigatePath,
   onOpenLegal,
 }) => {
   const validSocialLinks = (config.footer.socialLinks ?? []).filter(
@@ -33,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-rvsslate text-white py-14 border-t border-white/10">
+    <footer className="w-full bg-rvsslate text-white py-14 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
           <div className="md:col-span-5 space-y-4">
@@ -90,6 +94,23 @@ export const Footer: React.FC<FooterProps> = ({
                   Applications
                 </a>
               </li>
+              <li>
+                <a
+                  href="/faculty"
+                  aria-current={isFacultyRoute ? 'page' : undefined}
+                  onClick={(e) => {
+                    if (onNavigatePath) {
+                      e.preventDefault();
+                      onNavigatePath('/faculty');
+                    }
+                  }}
+                  className={`transition-colors ${
+                    isFacultyRoute ? 'text-rvsgold font-semibold' : 'hover:text-rvsgold'
+                  }`}
+                >
+                  Faculty
+                </a>
+              </li>
               {hasReleases && (
                 <li>
                   <a
@@ -110,7 +131,11 @@ export const Footer: React.FC<FooterProps> = ({
             </h3>
             <ul className="space-y-2.5 text-sm text-zinc-300">
               <li>
-                <a href="#apps" className="hover:text-rvsgold transition-colors">
+                <a
+                  href={isSubRoute ? '/#apps' : '#apps'}
+                  onClick={(e) => handleNav(e, '#apps')}
+                  className="hover:text-rvsgold transition-colors"
+                >
                   Google Play Store Showcase
                 </a>
               </li>

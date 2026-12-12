@@ -47,7 +47,7 @@ export const AppDirectorySection: React.FC<AppDirectorySectionProps> = ({
   }, [publishedApps, selectedCategory, searchQuery]);
 
   return (
-    <section id="apps" className="relative py-12 sm:py-16 cream-canvas-bg overflow-hidden">
+    <section id="apps" className="relative w-full py-12 sm:py-16 cream-canvas-bg overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header + Search */}
         <motion.div
